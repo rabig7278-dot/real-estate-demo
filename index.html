@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover exceptional homes and luxury properties with Nova Estates.">
+<title>Nova Estates | Find Your Dream Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark: #17251f;
+  --green: #526b58;
+  --cream: #f7f6f1;
+  --gold: #c5a77a;
+  --muted: #777d76;
+  --white: #fff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:var(--cream);
+  line-height:1.6;
+}
+a { text-decoration:none; color:inherit; }
+button { font:inherit; cursor:pointer; }
+.container { width:min(1160px,90%); margin:auto; }
+
+/* NAVIGATION */
+header {
+  position:absolute;
+  top:0; left:0; width:100%;
+  z-index:10;
+  color:white;
+}
+.nav {
+  height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.2);
+}
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  letter-spacing:1px;
+}
+.logo span { color:var(--gold); }
+.nav-links { display:flex; gap:34px; align-items:center; }
+.nav-links a { font-size:13px; transition:.3s; }
+.nav-links a:hover { color:var(--gold); }
+.nav-btn {
+  padding:12px 21px;
+  border:1px solid rgba(255,255,255,.7);
+  font-size:12px;
+}
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:26px;
+}
+
+/* HERO */
+.hero {
+  min-height:690px;
+  display:flex;
+  align-items:center;
+  color:white;
+  position:relative;
+  background:
+    linear-gradient(90deg,rgba(14,27,21,.88),rgba(14,27,21,.25)),
+    url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.hero-content { padding-top:90px; max-width:690px; }
+.eyebrow {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:22px;
+}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(46px,7vw,76px);
+  line-height:1.1;
+  font-weight:500;
+  margin-bottom:22px;
+}
+.hero h1 span { color:#d8c19d; font-style:italic; }
+.hero p {
+  color:rgba(255,255,255,.8);
+  max-width:480px;
+  font-size:15px;
+  margin-bottom:34px;
+}
+.primary-btn {
+  display:inline-block;
+  padding:15px 27px;
+  background:var(--gold);
+  color:#17251f;
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
+}
+.primary-btn:hover { background:white; transform:translateY(-2px); }
+.hero-note {
+  position:absolute;
+  right:5%;
+  bottom:38px;
+  font-size:11px;
+  letter-spacing:2px;
+  color:rgba(255,255,255,.7);
+}
+
+/* SEARCH */
+.search-wrap { margin-top:-38px; position:relative; z-index:2; }
+.search-box {
+  background:white;
+  padding:25px 30px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr auto;
+  gap:20px;
+  box-shadow:0 12px 40px rgba(0,0,0,.08);
+}
+.search-field label {
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  margin-bottom:7px;
+}
+.search-field select {
+  width:100%;
+  border:0;
+  border-bottom:1px solid #ddd;
+  padding:7px 0;
+  background:white;
+  color:var(--dark);
+  outline:none;
+}
+.search-button {
+  background:var(--dark);
+  color:white;
+  border:0;
+  padding:0 28px;
+  font-size:12px;
+  font-weight:600;
+}
+
+/* SECTION COMMON */
+section { padding:100px 0; }
+.section-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:42px;
+}
+.section-label {
+  font-size:10px;
+  color:var(--green);
+  letter-spacing:2.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,4vw,48px);
+  line-height:1.2;
+  font-weight:500;
+}
+.section-desc { color:var(--muted); font-size:13px; max-width:330px; }
+.text-link {
+  color:var(--green);
+  font-size:12px;
+  font-weight:700;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:5px;
+  white-space:nowrap;
+}
+
+/* PROPERTIES */
+.properties { background:white; }
+.property-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.property-card {
+  background:var(--cream);
+  transition:.3s;
+}
+.property-card:hover { transform:translateY(-6px); }
+.property-image { position:relative; height:245px; overflow:hidden; }
+.property-image img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .5s;
+}
+.property-card:hover img { transform:scale(1.05); }
+.tag {
+  position:absolute; top:16px; left:16px;
+  background:white; padding:7px 12px;
+  font-size:10px; font-weight:700;
+  letter-spacing:1px;
+}
+.property-info { padding:23px; }
+.property-price {
+  color:var(--green);
+  font-size:19px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+.property-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:500;
+  margin-bottom:7px;
+}
+.location { color:var(--muted); font-size:12px; margin-bottom:20px; }
+.property-meta {
+  border-top:1px solid #e2e0d8;
+  padding-top:15px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* ABOUT */
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:75px;
+  align-items:center;
+}
+.about-image { height:490px; position:relative; }
+.about-image img { width:100%; height:100%; object-fit:cover; }
+.image-caption {
+  position:absolute;
+  bottom:25px; right:-25px;
+  background:var(--dark);
+  color:white;
+  padding:22px 27px;
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+}
+.about-content p {
+  color:var(--muted);
+  font-size:14px;
+  margin:23px 0 30px;
+}
+.stats {
+  display:flex;
+  gap:45px;
+  border-top:1px solid #dddcd4;
+  padding-top:25px;
+}
+.stat strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  font-weight:500;
+}
+.stat span { font-size:11px; color:var(--muted); }
+
+/* SERVICES */
+.services { background:#eaece5; }
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:#d6d9d0;
+  border:1px solid #d6d9d0;
+}
+.service-card {
+  background:#eaece5;
+  padding:35px 30px;
+}
+.service-number {
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  font-size:30px;
+  margin-bottom:25px;
+}
+.service-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:500;
+  margin-bottom:12px;
+}
+.service-card p { color:var(--muted); font-size:13px; }
+
+/* CONTACT */
+.contact {
+  background:var(--dark);
+  color:white;
+}
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:start;
+}
+.contact .section-label { color:var(--gold); }
+.contact-text { color:#c1c9c2; font-size:14px; margin-top:20px; max-width:390px; }
+.contact-form { display:grid; gap:16px; }
+.contact-form input,
+.contact-form textarea {
+  width:100%;
+  padding:15px;
+  border:1px solid #526057;
+  background:transparent;
+  color:white;
+  font:inherit;
+  font-size:13px;
+  outline:none;
+}
+.contact-form input:focus,
+.contact-form textarea:focus { border-color:var(--gold); }
+.contact-form textarea { min-height:115px; resize:vertical; }
+.contact-form button {
+  border:0;
+  padding:16px;
+  background:var(--gold);
+  color:var(--dark);
+  font-weight:700;
+  font-size:12px;
+}
+
+/* FOOTER */
+footer { background:#101b16; color:white; padding:28px 0; }
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+}
+footer p { font-size:11px; color:#aab2ab; }
+.footer-logo { font-family:'Playfair Display',serif; font-size:21px; }
+
+/* RESPONSIVE */
+@media(max-width:800px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:88px; left:0; width:100%;
+    background:var(--dark);
+    padding:25px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+  }
+  .nav-links.active { display:flex; }
+  .menu-toggle { display:block; }
+  .nav-btn { display:none; }
+  .hero { min-height:650px; }
+  .search-box { grid-template-columns:1fr 1fr; }
+  .search-button { min-height:48px; }
+  .property-grid { grid-template-columns:1fr 1fr; }
+  .about-grid { gap:35px; }
+  .about-image { height:390px; }
+  .image-caption { right:-10px; }
+}
+@media(max-width:560px) {
+  section { padding:70px 0; }
+  .hero { min-height:620px; }
+  .hero h1 { font-size:48px; }
+  .search-box { grid-template-columns:1fr; padding:22px; }
+  .search-button { min-height:48px; }
+  .section-top { align-items:flex-start; flex-direction:column; }
+  .property-grid,
+  .about-grid,
+  .service-grid,
+  .contact-grid { grid-template-columns:1fr; }
+  .about-image { height:360px; }
+  .image-caption { right:0; }
+  .stats { gap:25px; }
+  .footer-inner { align-items:flex-start; flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">NOVA<span>.</span> ESTATES</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#properties">Properties</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-btn">LET'S TALK ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">A better way to find home</div>
+    <h1>Find a place<br>where life <span>happens.</span></h1>
+    <p>Thoughtfully selected properties. Exceptional spaces. A smarter way to find your next home.</p>
+    <a href="#properties" class="primary-btn">EXPLORE PROPERTIES ↗</a>
+  </div>
+  <div class="hero-note">EXCEPTIONAL HOMES. EXTRAORDINARY LIVING.</div>
+</section>
+
+<div class="container search-wrap">
+  <div class="search-box">
+    <div class="search-field">
+      <label for="type">Property Type</label>
+      <select id="type">
+        <option value="all">All Properties</option>
+        <option value="house">House</option>
+        <option value="apartment">Apartment</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label for="location">Location</label>
+      <select id="location">
+        <option value="all">All Locations</option>
+        <option value="new york">New York</option>
+        <option value="los angeles">Los Angeles</option>
+        <option value="miami">Miami</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label for="budget">Price Range</label>
+      <select id="budget">
+        <option value="all">Any Budget</option>
+        <option value="under">Under $1M</option>
+        <option value="over">$1M & Above</option>
+      </select>
+    </div>
+    <button class="search-button" id="searchButton">SEARCH HOMES</button>
+  </div>
+</div>
+
+<section class="properties" id="properties">
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">CURATED FOR YOU</div>
+        <h2 class="section-title">Featured properties</h2>
+      </div>
+      <p class="section-desc">Explore a collection of distinctive homes chosen for their design, location and character.</p>
+    </div>
+
+    <div class="property-grid" id="propertyGrid">
+      <article class="property-card" data-type="house" data-location="los angeles" data-price="over">
+        <div class="property-image">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Modern luxury house">
+          <span class="tag">FOR SALE</span>
+        </div>
+        <div class="property-info">
+          <div class="property-price">$1,250,000</div>
+          <h3>The Modern Residence</h3>
+          <div class="location">⌖ Los Angeles, California</div>
+          <div class="property-meta"><span>4 Beds</span><span>3 Baths</span><span>2,850 Sq Ft</span></div>
+        </div>
+      </article>
+
+      <article class="property-card" data-type="apartment" data-location="new york" data-price="over">
+        <div class="property-image">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Elegant luxury apartment">
+          <span class="tag">FOR SALE</span>
+        </div>
+        <div class="property-info">
+          <div class="property-price">$890,000</div>
+          <h3>Urban Luxe Apartment</h3>
+          <div class="location">⌖ New York, New York</div>
+          <div class="property-meta"><span>3 Beds</span><span>2 Baths</span><span>1,900 Sq Ft</span></div>
+        </div>
+      </article>
+
+      <article class="property-card" data-type="house" data-location="miami" data-price="under">
+        <div class="property-image">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Contemporary villa">
+          <span class="tag">FEATURED</span>
+        </div>
+        <div class="property-info">
+          <div class="property-price">$975,000</div>
+          <h3>The Palm Villa</h3>
+          <div class="location">⌖ Miami, Florida</div>
+          <div class="property-meta"><span>4 Beds</span><span>3 Baths</span><span>2,400 Sq Ft</span></div>
+        </div>
+      </article>
+    </div>
+    <p id="noResults" style="display:none;text-align:center;padding:35px;color:#777;">No matching properties found. Try another search.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85" alt="Beautiful modern home interior">
+      <div class="image-caption">Spaces that inspire.</div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">WHO WE ARE</div>
+      <h2 class="section-title">More than property.<br>A sense of belonging.</h2>
+      <p>At Nova Estates, we believe finding a home should feel as special as living in one. We bring together thoughtful guidance, carefully selected properties and a personal approach to every move.</p>
+      <a href="#contact" class="primary-btn">GET TO KNOW US ↗</a>
+      <div class="stats">
+        <div class="stat"><strong>12+</strong><span>Years of experience</span></div>
+        <div class="stat"><strong>850+</strong><span>Happy clients</span></div>
+        <div class="stat"><strong>24/7</strong><span>Client support</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">WHAT WE DO</div>
+        <h2 class="section-title">A service built around you</h2>
+      </div>
+      <p class="section-desc">From the first conversation to the final key, we're here to make every step simpler.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h3>Buy a Property</h3>
+        <p>Find the right home with expert guidance and a selection tailored to your lifestyle.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h3>Sell Your Home</h3>
+        <p>Showcase your property with a thoughtful marketing strategy and personal support.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <h3>Property Advice</h3>
+        <p>Make confident property decisions with clear guidance at every stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <div class="section-label">LET'S CONNECT</div>
+      <h2 class="section-title">Your next chapter<br>starts here.</h2>
+      <p class="contact-text">Tell us what you're looking for. Whether you're buying, selling or simply exploring, we'd love to hear from you.</p>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <input type="text" placeholder="Your name" aria-label="Your name" required>
+      <input type="email" placeholder="Email address" aria-label="Email address" required>
+      <input type="text" placeholder="What are you looking for?" aria-label="What are you looking for">
+      <textarea placeholder="Tell us a little about your plans..." aria-label="Your message"></textarea>
+      <button type="submit">SEND YOUR MESSAGE ↗</button>
+      <p id="formMessage" style="font-size:12px;color:#d8c19d;"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">NOVA<span style="color:#c5a77a">.</span> ESTATES</div>
+    <p>© 2026 Nova Estates. Design concept created for portfolio demonstration.</p>
+    <p>Thoughtfully finding your place.</p>
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('active'));
+});
+
+document.getElementById('searchButton').addEventListener('click', () => {
+  const type = document.getElementById('type').value;
+  const location = document.getElementById('location').value;
+  const budget = document.getElementById('budget').value;
+  const cards = document.querySelectorAll('.property-card');
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchType = type === 'all' || card.dataset.type === type;
+    const matchLocation = location === 'all' || card.dataset.location === location;
+    const matchBudget = budget === 'all' || card.dataset.price === budget;
+    const show = matchType && matchLocation && matchBudget;
+    card.style.display = show ? 'block' : 'none';
+    if (show) visible++;
+  });
+
+  document.getElementById('noResults').style.display = visible ? 'none' : 'block';
+  document.getElementById('properties').scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('contactForm').addEventListener('submit', event => {
+  event.preventDefault();
+  document.getElementById('formMessage').textContent =
+    'Thank you! This is a demo form. Please connect an email service to receive enquiries.';
+  event.target.reset();
+});
+</script>
+
+</body>
+</html>
